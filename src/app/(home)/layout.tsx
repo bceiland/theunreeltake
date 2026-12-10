@@ -28,7 +28,7 @@ export default function HomeLayout({
 }>) {
   return (
     <html lang={"en"} {...mantineHtmlProps}>
-      <GoogleTagManager gtmId="GTM-5P9SX8T8" />
+      <GoogleTagManager gtmId={process.env.GTM_ID ?? ""} />
       <Head>
         <ColorSchemeScript />
       </Head>
