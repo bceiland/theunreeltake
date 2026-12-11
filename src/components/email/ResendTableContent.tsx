@@ -35,10 +35,12 @@ export function ResendTableContent<T extends ResendListResponse>(
 
   const [currentRows, setCurrentRows] = useState(initialData.data);
 
-  const [currentEdges, setCurrentEdges] = useState<string[]>([
-    currentRows[0].id,
-    currentRows[currentRows.length - 1].id,
-  ]);
+  const initialEdges =
+    initialData.data.length === 0
+      ? ["", ""]
+      : [currentRows[0].id, currentRows[currentRows.length - 1].id];
+
+  const [currentEdges, setCurrentEdges] = useState<string[]>(initialEdges);
 
   if (initialDataResult.error) return "Failed to load list";
 
